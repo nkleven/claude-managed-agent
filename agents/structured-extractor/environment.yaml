@@ -1,0 +1,8 @@
+# Limited networking: no outside hosts; package managers reachable for parser libraries.
+config:
+  type: cloud
+  networking:
+    type: limited
+    allow_mcp_servers: false
+    allow_package_managers: true
+    allowed_hosts: []
