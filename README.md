@@ -31,6 +31,10 @@ claude-lock.json     # written by `ant apply` - commit it, it holds the resource
 
 1. Install the `ant` CLI (2.18.0 or later), e.g. `brew install anthropics/tap/ant`.
 2. Sign in: `ant auth login` (or set `ANTHROPIC_API_KEY`). Check `ant auth status` shows the workspace you expect.
+
+   In a Claude Code cloud session, store the key as the environment variable `MANAGED_AGENT_API_KEY`
+   (`ANTHROPIC_API_KEY` is reserved there). `extract.py` reads it automatically; for `ant`, run
+   `export ANTHROPIC_API_KEY="$MANAGED_AGENT_API_KEY"` first.
 3. Create the agent and environment:
 
 ```bash

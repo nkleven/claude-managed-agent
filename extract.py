@@ -108,7 +108,13 @@ def main() -> None:
     json.loads(schema)  # fail early on a malformed schema file
     agent_id, env_id = load_ids()
 
-    client = anthropic.Anthropic()  # ANTHROPIC_API_KEY or an `ant auth login` profile
+    # ANTHROPIC_API_KEY or an `ant auth login` profile. Claude Code cloud sessions keep
+    # ANTHROPIC_API_KEY for themselves, so there the key is stored as MANAGED_AGENT_API_KEY.
+    fallback_key = os.environ.get("MANAGED_AGENT_API_KEY")
+    if fallback_key and not os.environ.get("ANTHROPIC_API_KEY"):
+        client = anthropic.Anthropic(api_key=fallback_key)
+    else:
+        client = anthropic.Anthropic()
     session = client.beta.sessions.create(
         agent=agent_id,
         environment_id=env_id,
