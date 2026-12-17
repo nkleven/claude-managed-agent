@@ -1,0 +1,15 @@
+From: billing@northwind-supplies.example
+Subject: Invoice NW-20931 - reminder
+
+Hi there,
+
+Just a friendly nudge that invoice #NW-20931, issued 3rd Nov 2026, is still outstanding.
+Payment was due Dec 1st so it's now past due.
+
+  - 12 x ergonomic keyboards ........ $1,140.00
+  - Shipping & handling .............   $  85.50
+
+Total owed: $1,225.50 (USD)
+
+Thanks,
+Priya - Northwind Supplies Accounts

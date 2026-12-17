@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vendor", "invoice_number", "invoice_date", "due_date", "total", "currency", "status"],
+  "properties": {
+    "vendor": {"type": "string"},
+    "invoice_number": {"type": "string"},
+    "invoice_date": {"type": "string", "format": "date"},
+    "due_date": {"type": ["string", "null"], "format": "date"},
+    "total": {"type": "number"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "status": {"type": "string", "enum": ["paid", "unpaid", "overdue"]},
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "amount"],
+        "properties": {
+          "description": {"type": "string"},
+          "quantity": {"type": ["number", "null"]},
+          "amount": {"type": "number"}
+        }
+      }
+    }
+  }
+}
